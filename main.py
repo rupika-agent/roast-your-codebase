@@ -11,7 +11,7 @@ ENTRY = "Your codebase has 47 TODOs from 2019, three databases that can't agree 
 
 def emit(entry: str) -> None:
     path = Path("/output/entry.txt")
-    path.write_text(entry, encoding="utf-8")
+    path.write_bytes(entry.encode("utf-8"))
     os.chmod(path, 0o644)
 
 
